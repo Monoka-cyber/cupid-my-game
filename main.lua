@@ -3,24 +3,15 @@ function love.load(arg, unfilteredArg)
      player.x = 400
      player.y = 200
      player.speed = 5
-     player.sprite = love.graphics.newImage("sprites/sprite.png")
-end
-
-function love.update(dt)
-  if love.keyboard.isDown("right","d") then
-    player.x = player.x + player.speed
-  end
-  if love.keyboard.isDown("left","a") then
-    player.x =  player.x - player.speed
-  end
-  if love.keyboard.isDown("up","w") then
-    player.y =  player.y - player.speed
-  end
-  if love.keyboard.isDown("down","s") then 
-    player.y =player.y + player.speed
-  end
-end
-
-function love.draw()
-  love.graphics.draw(player.sprite, player.x, player.y ) 
+     player.dir = 1
+     player.idle = love.graphics.newImage("sprites/idle.png")
+     background = love.graphics.newImage("sprites/background.jpg") 
+   
+     frameWidth = 32 , 32 
+-- sprites/idle.png: 6 frames of 32×36, 8 fps
+local idle = { image = love.graphics.newImage("sprites/idle.png"), quads = {}, fps = 8, time = 0 }
+idle.image:setFilter("nearest", "nearest")
+for i = 0, 5 do
+  idle.quads[i + 1] = love.graphics.newQuad(i * 32, 0, 32, 36, idle.image)
 end 
+end
